@@ -1,0 +1,14 @@
+[Unit]
+Description=Mount NAS via SSHFS
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStartPre=/bin/sleep 10
+ExecStart=/usr/bin/sshfs -o IdentityFile=/home/YOUR_USER/.ssh/id_rsa,StrictHostKeyChecking=no,allow_other,reconnect,ServerAliveInterval=15,ServerAliveCountMax=3 root@YOUR_NAS_IP:/path/to/nas /mnt/n1-nas
+ExecStop=/usr/bin/fusermount -u /mnt/n1-nas
+
+[Install]
+WantedBy=multi-user.target
